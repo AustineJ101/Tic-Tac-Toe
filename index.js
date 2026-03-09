@@ -1,8 +1,14 @@
-const gameBoard = {
+let gameBoard = {
     row1: ["", "", ""],
     row2: ["", "", ""],
     row3: ["", "", ""],
 }
+
+let cellsFilled = 0;
+
+let gameHasWinner = false;
+
+let winningCells;
 
 const player1 = {
     name: "Austine",
@@ -38,31 +44,59 @@ const player2 = {
 
 let currentPlayer = player1;
 
-function playGame(player){
-    console.log(`${player.name}'s Turn`)
+function playGame(e){
+    if(!gameHasWinner){
+        let player = currentPlayer;
 
-    let rowSelected = prompt("Selected the row to place your marker");
+        let row;
+        let cellIndex;
 
-    let cellSelected = +prompt("Select the cell to place your marker");
+        if(e.target.classList.contains("row1")){
+            row = "row1";
+        }else if(e.target.classList.contains("row2")){
+            row = "row2";
+        }else if(e.target.classList.contains("row3")){
+            row = "row3"
+        }
 
-    gameBoard[rowSelected][cellSelected] =  player.marker;
+        if(e.target.classList.contains("cell1")){
+                cellIndex = 0;
+        }else if(e.target.classList.contains("cell2")){
+                cellIndex = 1;
+        }else if(e.target.classList.contains("cell3")){
+                cellIndex = 2;
+        }
 
-    populateWinCombinations(player, rowSelected,cellSelected)
+        if(!isMarked(row, cellIndex)){
+            gameBoard[row][cellIndex] =  player.marker;
+            cellsFilled++;
 
-    player.roundsPlayed++;
+            mapUI();
 
-    console.log(player.winningCombinations)
+            populateWinCombinations(player, row, cellIndex)
 
-    if(player.roundsPlayed >= 3){ //Start checking possible winner after at least 3 moves by either player
-        if(isWinner(player)){
-             console.log(`${player.name} has won the game`);
-             switchPlayerTurn();
-             return;
+            player.roundsPlayed++;
+
+            if(player.roundsPlayed >= 3){ //Start checking possible winner after at least 3 moves by either player
+                if(isWinner(player)){
+                    gameResult.textContent = `Game Over! ${player.name} wins this round`;
+                    switchPlayerTurn();
+                    showPlayerStatus();
+                    gameHasWinner = true;
+                    return;
+                }else if(cellsFilled === 9){
+                    gameResult.textContent = "Game Ends in a draw!";
+                }
+
+            }
+
+            switchPlayerTurn()
+
+            showPlayerStatus()
         }
 
     }
-
-    switchPlayerTurn()
+    
     
 }
 
@@ -127,18 +161,83 @@ function switchPlayerTurn(){
 function isWinner(player){ 
     for(let comb in player.winningCombinations){
         if(player.winningCombinations[comb].length === 3){
+            winningCells = comb;
             return true;
         }
     }
     return false;
 }
 
-playGame(currentPlayer)
+const row1 = document.querySelectorAll("tr.row1 td");
+const row2 = document.querySelectorAll("tr.row2 td");
+const row3 = document.querySelectorAll("tr.row3 td")
+const table = document.querySelector("table");
+const firstPlayer = document.querySelector("button.player1");
+const secondPlayer = document.querySelector("button.player2");
+const gameResult = document.querySelector(".game-result");
 
-playGame(currentPlayer)
 
-playGame(currentPlayer)
+table.addEventListener("click", playGame)
 
-playGame(currentPlayer)
+function mapUI(){
+    row1[0].textContent = gameBoard.row1[0];
+    row1[1].textContent = gameBoard.row1[1];
+    row1[2].textContent = gameBoard.row1[2];
 
-playGame(currentPlayer)
+    row2[0].textContent = gameBoard.row2[0];
+    row2[1].textContent = gameBoard.row2[1];
+    row2[2].textContent = gameBoard.row2[2];
+
+    row3[0].textContent = gameBoard.row3[0];
+    row3[1].textContent = gameBoard.row3[1];
+    row3[2].textContent = gameBoard.row3[2];
+}
+
+
+
+function showPlayerStatus(){
+    if(currentPlayer === player1){
+        firstPlayer.textContent = `${player1.name}'s Turn...`;
+        secondPlayer.classList.remove("active");
+        firstPlayer.classList.add("active");
+
+        secondPlayer.textContent = player2.name
+    }else if(currentPlayer === player2){
+        secondPlayer.textContent = `${player2.name}'s Turn...`;
+        firstPlayer.classList.remove("active");
+        secondPlayer.classList.add("active");
+        firstPlayer.textContent = player1.name;
+    }
+
+
+}
+
+showPlayerStatus()
+
+function isMarked(row, cellIndex){
+    return gameBoard[row][cellIndex] === ""? false : true;
+}   
+
+function resetGame(){
+    gameBoard = {
+        row1: ["", "", ""],
+        row2: ["", "", ""],
+        row3: ["", "", ""],
+    }
+
+    player1.roundsPlayed = 0;
+    player2.roundsPlayed = 0;
+
+    for(let comb in player1.winningCombinations){
+        player1.winningCombinations[comb].length = 0;
+    }
+
+    for(let comb in player2.winningCombinations){
+        player2.winningCombinations[comb].length = 0;
+    }
+
+    mapUI();
+
+    showPlayerStatus();
+
+}
