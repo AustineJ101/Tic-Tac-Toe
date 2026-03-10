@@ -178,6 +178,7 @@ const gameResult = document.querySelector(".game-result");
 const player1Name = document.querySelector("#player1");
 const player2Name = document.querySelector("#player2");
 const saveBtn = document.querySelector(".saveBtn");
+const restartBtn = document.querySelector(".restartBtn");
 
 
 table.addEventListener("click", playGame)
@@ -230,6 +231,7 @@ function resetGame(){
 
     player1.roundsPlayed = 0;
     player2.roundsPlayed = 0;
+    cellsFilled = 0;
 
     for(let comb in player1.winningCombinations){
         player1.winningCombinations[comb].length = 0;
@@ -248,10 +250,7 @@ function resetGame(){
 player1Name.value = player1.name;
 player2Name.value = player2.name;
 
-saveBtn.addEventListener("click", (e) => {
-    e.preventDefault();
-    updatePlayerNames()
-})
+saveBtn.addEventListener("click", updatePlayerNames)
 
 function updatePlayerNames(){
     const firstPlayerName = player1Name.value || "Player1";
@@ -261,4 +260,9 @@ function updatePlayerNames(){
     player2.name = secondPlayerName;
 
     showPlayerStatus()
+
+    player1Name.value = player1.name;
+    player2Name.value = player2.name;
 }
+
+restartBtn.addEventListener("click", resetGame);
