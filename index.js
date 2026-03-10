@@ -234,6 +234,10 @@ function resetGame(){
     cellsFilled = 0;
     gameHasWinner = false;
 
+    row1.forEach(cell => cell.classList.remove("highlight"));
+    row2.forEach(cell => cell.classList.remove("highlight"));
+    row3.forEach(cell => cell.classList.remove("highlight"));
+
     for(let comb in player1.winningCombinations){
         player1.winningCombinations[comb].length = 0;
     }
