@@ -8,31 +8,73 @@
     </head>
     <body>
         <h1>Tic Tac Toe</h1>
-        <div class="players">
-            <button class="player1"></button>
-            <button class="player2"></button>
+        <div>
+            <div class="players">
+                <button class="player1"></button>
+                <button class="player2"></button>
+            </div>
+            <table>
+                <tbody>
+                    <tr class="row1">
+                        <td class="cell1 row1"></td>
+                        <td class="cell2 row1"></td>
+                        <td class="cell3 row1"></td>
+                    </tr>
+                    <tr class="row2">
+                        <td class="cell1 row2"></td>
+                        <td class="cell2 row2"></td>
+                        <td class="cell3 row2"></td>
+                    </tr>
+                    <tr class="row3">
+                        <td class="cell1 row3"></td>
+                        <td class="cell2 row3"></td>
+                        <td class="cell3 row3"></td>
+                    </tr>
+                </tbody>
+            </table>
+            <p class="game-result"></p>
+            <button class="restartBtn">Restart Game</button>
         </div>
-        <table>
 
-            <tbody>
-                <tr class="row1">
-                    <td class="cell1 row1"></td>
-                    <td class="cell2 row1"></td>
-                    <td class="cell3 row1"></td>
-                </tr>
-                <tr class="row2">
-                    <td class="cell1 row2"></td>
-                    <td class="cell2 row2"></td>
-                    <td class="cell3 row2"></td>
-                </tr>
-                <tr class="row3">
-                    <td class="cell1 row3"></td>
-                    <td class="cell2 row3"></td>
-                    <td class="cell3 row3"></td>
-                </tr>
-            </tbody>
-        </table>
-        <p class="game-result"></p>
+          <div>
+              <form action="">
+                <fieldset>
+                    <legend>Edit player names below</legend>
+                    <label for="player1">Player1:</label>
+                    <input id="player1" type="text">
+                    <label for="player2">Player2:</label>
+                    <input id="player2" type="text">
+                    <button class="saveBtn" type="button">Save</button>
+                </fieldset>
+            </form>
+
+            <section>
+                <h2>How to play</h2>
+                <p>This is a two-player game where players take turn playing by clicking the spaces in the game board
+                    to place their markers.
+                </p>
+                <p>
+                    The first player whose name appears on the left side on top of the game board
+                    has the marker <b>X</b> while the second player has the marker <b>O</b>.
+                </p>
+                
+                <p>
+                    The game is won by the first player to have his or her markers placed consecutively in one of the
+                    following: the first row, second row, third row, first column, second column, third column or either
+                    diagonals of the game board.
+                </p>
+                <p>
+                    If there's no winner after the game board is filled, the game ends in a draw.
+                </p>
+                <p>
+                    To continue playing after each round of play, click there restart button just below the
+                    game board to play another round.
+                </p>
+                <p>
+                    Use the form above this section to edit the player names as you wish.
+                </p>
+                          </div>
+            </section>
         <script src="./index.js"></script>
     </body>
 </html>
