@@ -161,7 +161,7 @@ function switchPlayerTurn(){
 function isWinner(player){ 
     for(let comb in player.winningCombinations){
         if(player.winningCombinations[comb].length === 3){
-            winningCells = comb;
+            highlightWinningCells(comb)
             return true;
         }
     }
@@ -232,6 +232,7 @@ function resetGame(){
     player1.roundsPlayed = 0;
     player2.roundsPlayed = 0;
     cellsFilled = 0;
+    gameHasWinner = false;
 
     for(let comb in player1.winningCombinations){
         player1.winningCombinations[comb].length = 0;
@@ -266,3 +267,45 @@ function updatePlayerNames(){
 }
 
 restartBtn.addEventListener("click", resetGame);
+
+function highlightWinningCells(comb){
+    switch(comb){
+        case "row1":
+            row1.forEach(cell => highlight(cell));
+            break;
+        case "row2":
+            row2.forEach(cell => highlight(cell));
+            break;
+        case "row3":
+            row3.forEach(cell => highlight(cell));
+            break;
+        case "col1":
+            highlight(row1[0]);
+            highlight(row2[0]);
+            highlight(row3[0]);
+            break;
+        case "col2":
+            highlight(row1[1]);
+            highlight(row2[1]);
+            highlight(row3[1]);
+            break;
+        case "col3":
+            highlight(row1[2]);
+            highlight(row2[2]);
+            highlight(row3[2]);
+            break;
+        case "diag1":
+            highlight(row1[0]);
+            highlight(row2[1]);
+            highlight(row3[2]);
+            break;
+        case "diag2":
+            highlight(row1[2]);
+            highlight(row2[1]);
+            highlight(row3[0]);
+    }
+}
+
+function highlight(el){
+    el.classList.add("highlight")
+}
