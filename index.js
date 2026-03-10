@@ -233,6 +233,7 @@ function resetGame(){
     player2.roundsPlayed = 0;
     cellsFilled = 0;
     gameHasWinner = false;
+    gameResult.textContent = "";
 
     row1.forEach(cell => cell.classList.remove("highlight"));
     row2.forEach(cell => cell.classList.remove("highlight"));
