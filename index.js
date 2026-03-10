@@ -79,13 +79,13 @@ function playGame(e){
 
             if(player.roundsPlayed >= 3){ //Start checking possible winner after at least 3 moves by either player
                 if(isWinner(player)){
-                    gameResult.textContent = `Game Over! ${player.name} wins this round`;
+                    gameResult.textContent = `Game Over! ${player.name} wins this round.`;
                     switchPlayerTurn();
                     showPlayerStatus();
                     gameHasWinner = true;
                     return;
                 }else if(cellsFilled === 9){
-                    gameResult.textContent = "Game Ends in a draw!";
+                    gameResult.textContent = "Game Over! It's a Tie";
                 }
 
             }
@@ -175,6 +175,9 @@ const table = document.querySelector("table");
 const firstPlayer = document.querySelector("button.player1");
 const secondPlayer = document.querySelector("button.player2");
 const gameResult = document.querySelector(".game-result");
+const player1Name = document.querySelector("#player1");
+const player2Name = document.querySelector("#player2");
+const saveBtn = document.querySelector(".saveBtn");
 
 
 table.addEventListener("click", playGame)
@@ -240,4 +243,22 @@ function resetGame(){
 
     showPlayerStatus();
 
+}
+
+player1Name.value = player1.name;
+player2Name.value = player2.name;
+
+saveBtn.addEventListener("click", (e) => {
+    e.preventDefault();
+    updatePlayerNames()
+})
+
+function updatePlayerNames(){
+    const firstPlayerName = player1Name.value || "Player1";
+    const secondPlayerName = player2Name.value || "Player2";
+    
+    player1.name = firstPlayerName;
+    player2.name = secondPlayerName;
+
+    showPlayerStatus()
 }
